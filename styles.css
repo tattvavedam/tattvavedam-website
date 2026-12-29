@@ -24,3 +24,7 @@
 .contact :focus-visible,.footer :focus-visible{outline-color:#fff}
 .contact .form :focus-visible{outline-color:#555}
 .brand-logo img,.about-logo img{filter:grayscale(1)}
+
+/* Full Tattvavedam logo in the page heading */
+.brand-full{display:block;height:60px;width:auto}
+@media(max-width:1000px){.brand-full{height:52px}}
