@@ -29,3 +29,4 @@
 .brand-full{display:block;height:60px;width:auto}
 @media(max-width:1000px){.brand-full{height:52px}}
 .about-full-logo{display:block;box-sizing:border-box;width:86%;max-width:380px;height:auto;padding:30px 26px;background:#fff;border-radius:18px;box-shadow:0 12px 32px #00000015}
+.footer-full-logo{display:block;box-sizing:content-box;height:60px;width:auto;padding:12px 16px;background:#fff;border-radius:12px}
