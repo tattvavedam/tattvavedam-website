@@ -22,6 +22,14 @@
   const form = document.getElementById("enquiry-form");
   if (!form) return;
   const serviceSelect = form.elements.service;
+  const query = new URLSearchParams(location.search);
+  const selectedService = query.get("service");
+  if ([...serviceSelect.options].some(o => o.value === selectedService)) serviceSelect.value = selectedService;
+  const interest = (query.get("interest") || "").trim().slice(0, 180);
+  if (interest && form.elements.interest) {
+    form.elements.interest.value = interest;
+    document.getElementById("interest-field").hidden = false;
+  }
   document.querySelectorAll("[data-service]").forEach(link => {
     link.addEventListener("click", () => { serviceSelect.value = link.dataset.service; });
   });
@@ -40,6 +48,7 @@
       "", "Name: " + String(data.get("name")).trim(),
       "Location: " + (String(data.get("city")).trim() || "Not provided"),
       "Service: " + data.get("service"),
+      ...(data.get("interest") ? ["Advisory reference: " + data.get("interest")] : []),
       "Property details: " + String(data.get("message")).trim()
     ].join("\n");
     preview.value = enquiry;

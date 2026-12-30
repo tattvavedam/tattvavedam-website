@@ -50,3 +50,16 @@ Open `index.html` to change headings, service content and copy. Edit the colour 
 The design uses local CSS, browser-native fonts and no external image services or web trackers. The floor plan is a conceptual illustration, not a real property plan.
 
 **Security:** Never store passwords, API keys, customer records or confidential information in the public repository.
+
+## Shuddhi-to-Siddhi service extension
+
+- `services.html`: concern-based service hub and existing consultation categories.
+- `phase-*.html`: five standalone phase landing pages.
+- Nine domain pages covering residential, commercial, industrial, institutional, Astro-Vastu, Prakriti, Devata & Marma, property/construction and financial/life concerns.
+- `catalogue.html`: 49 proposed packages, static HTML with accessible search and phase-filter enhancement.
+- `services.css`: monochrome styles complementing the original responsive design.
+- `catalogue.js`: local filtering without analytics or a backend.
+
+All new package concepts are proposed. The existing six categories continue to accept consultation **requests**, not confirmed appointments. Before enabling paid/confirmed booking, approve individual package scopes, prices, capacity, cancellation/refund and privacy terms. Do not publish guarantees or unverified experience metrics. No trademark claim or new personal/contact data has been added. Pages use relative links for GitHub Pages project hosting.
+
+Enquiry CTAs preselect an existing category where appropriate and pass an optional advisory reference into the existing client-side form. The customer reviews the draft and sends it themselves via WhatsApp or email. No automatic message, payment, CRM or calendar booking is added.
