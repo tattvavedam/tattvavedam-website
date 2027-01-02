@@ -63,3 +63,9 @@ The design uses local CSS, browser-native fonts and no external image services o
 All new package concepts are proposed. The existing six categories continue to accept consultation **requests**, not confirmed appointments. Before enabling paid/confirmed booking, approve individual package scopes, prices, capacity, cancellation/refund and privacy terms. Do not publish guarantees or unverified experience metrics. No trademark claim or new personal/contact data has been added. Pages use relative links for GitHub Pages project hosting.
 
 Enquiry CTAs preselect an existing category where appropriate and pass an optional advisory reference into the existing client-side form. The customer reviews the draft and sends it themselves via WhatsApp or email. No automatic message, payment, CRM or calendar booking is added.
+
+
+
+## Visual service upgrade
+
+The home page and service hub use original AI-generated illustrative concept photographs, stored locally as optimized WebP files under `assets/visuals/`. The photographs are not client projects, testimonials, or evidence of outcomes. Existing phase/domain pages use matching imagery, and all Know More links open the existing detail pages. `visuals.css` contains the additive responsive styles. The conceptual blueprint is retained in an expandable section on the homepage. The 49-package proposed catalogue, existing enquiry workflow and business details are unchanged.
