@@ -1,0 +1,60 @@
+/* Scroll-reveal animations. Works together with reveal.js.
+
+   data-reveal="up"         fade in while moving up
+   data-reveal="left"       slide in from the left
+   data-reveal="right"      slide in from the right
+   data-reveal="zoom"       fade in while growing to full size
+   data-reveal="none"       never animate this element
+   data-reveal-group="up"   put on a parent: its direct children reveal one after another
+
+   Content is only ever hidden by reveal.js, so it stays visible if JavaScript is off or fails. */
+
+:root {
+  --reveal-duration: 600ms;
+  --reveal-easing: cubic-bezier(0.22, 1, 0.36, 1);
+  --reveal-distance: 24px;      /* up */
+  --reveal-distance-x: 24px;    /* left and right */
+  --reveal-scale: 0.96;         /* zoom */
+  --reveal-stagger: 80ms;       /* gap between items in a group */
+  --reveal-stagger-max: 400ms;  /* longest total stagger */
+}
+
+/* Side margins are 17px on small screens, so slide by less than that. */
+@media (max-width: 800px) {
+  :root { --reveal-distance-x: 16px; }
+}
+
+/* Safety net against a horizontal scrollbar. "clip" does not affect the sticky header. */
+main { overflow-x: clip; }
+
+/* "translate" and "scale" are the standalone forms of transform. They combine with any
+   transform an element already has (hover lifts, rotations) instead of replacing it. */
+[data-reveal][data-reveal-state="pending"] {
+  opacity: 0;
+  translate: 0 var(--reveal-distance);
+  transition: none;
+}
+[data-reveal="left"][data-reveal-state="pending"] { translate: calc(-1 * var(--reveal-distance-x)) 0; }
+[data-reveal="right"][data-reveal-state="pending"] { translate: var(--reveal-distance-x) 0; }
+[data-reveal="zoom"][data-reveal-state="pending"] { translate: none; scale: var(--reveal-scale); }
+
+/* --reveal-own-transition is the element's existing transition, kept so hover effects still work. */
+[data-reveal][data-reveal-state="revealing"] {
+  transition:
+    var(--reveal-own-transition, all 0s),
+    opacity var(--reveal-duration) var(--reveal-easing) var(--reveal-delay, 0ms),
+    translate var(--reveal-duration) var(--reveal-easing) var(--reveal-delay, 0ms),
+    scale var(--reveal-duration) var(--reveal-easing) var(--reveal-delay, 0ms);
+}
+
+/* Used for one moment when an element must appear at once (keyboard focus, anchor links). */
+[data-reveal][data-reveal-state="instant"] { transition: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal][data-reveal-state="pending"] { opacity: 1; translate: none; scale: none; }
+  [data-reveal][data-reveal-state="revealing"] { transition: none; }
+}
+
+@media print {
+  [data-reveal][data-reveal-state="pending"] { opacity: 1; translate: none; scale: none; }
+}
